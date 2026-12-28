@@ -1,0 +1,620 @@
+/* =========================================================
+   Horizon University - base.css
+   Shared styles: theme colours, header, navigation, buttons,
+   footer. Every page links this file, then its own page CSS.
+   ========================================================= */
+
+/* ---------- 1. Theme colours (light is the default) ---------- */
+:root {
+  --bg: #faf6ee;
+  --surface: #ffffff;
+  --surface-2: #f3ecdd;
+  --ink: #14202b;
+  --muted: #5d6b78;
+  --line: #e3dbc9;
+  --brand: #0f3b34;
+  --brand-text: #0f3b34;
+  --brand-ink: #0b2b26;
+  --accent: #b8862b;
+  --accent-soft: #f2e4c4;
+  --shadow: 0 14px 34px rgba(20, 32, 43, 0.09);
+  --radius: 14px;
+}
+
+/* Dark theme: switched on by js/site.js setting data-theme="dark" on <html> */
+html[data-theme="dark"] {
+  --bg: #0b1517;
+  --surface: #111f22;
+  --surface-2: #16282b;
+  --ink: #e9f1ef;
+  --muted: #9db0ad;
+  --line: #22383a;
+  --brand: #0d2f2a;
+  --brand-text: #8fd3bf;
+  --brand-ink: #071f1c;
+  --accent: #e2b45f;
+  --accent-soft: #2a2418;
+  --shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+}
+
+h1 { font-size: 2.9rem; letter-spacing: -0.5px; }
+h2 { font-size: 2rem; letter-spacing: -0.3px; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin-bottom: 0.45em; }
+
+/* ---------- 3. Links and their four states ---------- */
+a:link {
+  color: var(--brand);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(15, 59, 52, 0.35);
+}
+a:visited {
+  color: #6a4f8a;
+  border-bottom-color: rgba(106, 79, 138, 0.35);
+}
+a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+a:active {
+  color: #8a1f1f;
+  border-bottom-color: #8a1f1f;
+}
+
+html[data-theme="dark"] a:link { color: #8fd3bf; border-bottom-color: rgba(143, 211, 191, 0.35); }
+html[data-theme="dark"] a:visited { color: #c3a8e6; border-bottom-color: rgba(195, 168, 230, 0.35); }
+
+/* ---------- 4. Layout helpers ---------- */
+.wrap {
+  width: min(1140px, 92%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.section--tint {
+  background-color: var(--surface-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.lead {
+  font-size: 1.12rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.section-head {
+  margin-bottom: 36px;
+}
+
+/* ---------- 5. Header and navigation (identical on every page) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background-image: linear-gradient(90deg, var(--brand) 0%, var(--accent) 55%, var(--brand) 100%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 0;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-nav a {
+  border-bottom: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  background-color: var(--surface-2);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--brand);
+  background-color: var(--accent-soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Theme switch button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* Mobile menu button */
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 3px auto;
+  background-color: var(--ink);
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary,
+a.btn-primary:link,
+a.btn-primary:visited {
+  background-color: var(--brand);
+  color: #fdfaf3;
+  border-bottom: 1px solid var(--brand);
+}
+
+.btn-primary:hover,
+a.btn-primary:hover {
+  background-color: var(--accent);
+  color: #1b1405;
+  border-bottom-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-ghost,
+a.btn-ghost:link,
+a.btn-ghost:visited {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover,
+a.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  margin-top: 0;
+  padding-top: 56px;
+  background-color: var(--brand-ink);
+  color: #dfe9e4;
+  border-top: 4px solid var(--accent);
+}
+
+.site-footer a:link,
+.site-footer a:visited {
+  color: #cfe0d8;
+  border-bottom: 1px solid rgba(207, 224, 216, 0.3);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+  font-size: 0.94rem;
+}
+
+.footer-brand p {
+  font-size: 0.94rem;
+  color: #c3d3cb;
+  max-width: 34ch;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 18px 0 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #b8c9c1;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.credit-line strong {
+  color: #ffffff;
+}
+
+/* ---------- 8. Accessibility helpers ---------- */
+/* Anchor targets stop below the sticky header instead of under it */
+#main [id] {
+  scroll-margin-top: 90px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: var(--accent);
+  color: #1b1405;
+  padding: 10px 16px;
+  z-index: 50;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 9. Small screens ---------- */
+@media (max-width: 900px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.6rem; }
+
+  .nav-toggle { display: block; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 4%;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav.is-open { display: flex; }
+
+  .site-nav a { padding: 12px; }
+
+  .section { padding-top: 52px; padding-bottom: 52px; }
+}
+
+/* ---------- 10. Shared page parts ---------- */
+.page-head {
+  padding-top: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 100%);
+}
+
+.page-head h1 {
+  max-width: 22ch;
+  margin-bottom: 18px;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Card grid, shared by the home and programs pages */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.card {
+  flex: 1 1 290px;
+  padding: 26px 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(20, 32, 43, 0.05);
+}
+
+.card-num {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin-bottom: 14px;
+}
+
+.card-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Green call-to-action band, shared by three pages */
+.cta-band {
+  background-color: var(--brand);
+}
+
+.cta-band h2 {
+  color: #fdfaf3;
+}
+
+.cta-band .eyebrow {
+  color: var(--accent);
+}
+
+.cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cta-text {
+  color: #d3ded6;
+  margin-bottom: 0;
+  max-width: 56ch;
+}
+
+.cta-band a.btn-primary:link,
+.cta-band a.btn-primary:visited,
+.cta-band .btn-primary {
+  background-color: var(--accent);
+  color: #1b1405;
+  border-bottom-color: var(--accent);
+}
+
+.cta-band a.btn-primary:hover,
+.cta-band .btn-primary:hover {
+  background-color: #f0c977;
+  color: #1b1405;
+}
+
+/* Tables are used on two pages, so the shell lives here */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  padding: 16px 18px 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+thead th {
+  background-color: var(--brand);
+  color: #fdfaf3;
+  text-align: left;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  border: 1px solid var(--brand);
+}
+
+tbody td,
+tbody th {
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+tfoot td,
+tfoot th {
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  background-color: var(--surface-2);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Illustration of a graduation ceremony with caps thrown in the air">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf3e2"/>
+      <stop offset="1" stop-color="#efe1c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#gsky)"/>
+
+  <!-- confetti -->
+  <g>
+    <rect x="120" y="70" width="10" height="10" fill="#b8862b" transform="rotate(20 125 75)"/>
+    <rect x="250" y="40" width="8" height="8" fill="#3a7a5c" transform="rotate(35 254 44)"/>
+    <rect x="380" y="90" width="9" height="9" fill="#8f3b3b" transform="rotate(-15 384 94)"/>
+    <rect x="520" y="50" width="10" height="10" fill="#c98b3a" transform="rotate(25 525 55)"/>
+    <rect x="660" y="96" width="8" height="8" fill="#3a7a5c" transform="rotate(-30 664 100)"/>
+    <rect x="780" y="60" width="10" height="10" fill="#b8862b" transform="rotate(15 785 65)"/>
+    <rect x="180" y="170" width="8" height="8" fill="#8f3b3b" transform="rotate(40 184 174)"/>
+    <rect x="700" y="180" width="9" height="9" fill="#c98b3a" transform="rotate(-20 704 184)"/>
+  </g>
+
+  <!-- thrown caps -->
+  <g>
+    <g transform="translate(250 210) rotate(-18)">
+      <polygon points="0,0 46,-18 92,0 46,18" fill="#0f3b34"/>
+      <path d="M46 18 v26" stroke="#b8862b" stroke-width="5"/>
+      <circle cx="46" cy="46" r="6" fill="#b8862b"/>
+    </g>
+    <g transform="translate(430 150) rotate(12)">
+      <polygon points="0,0 40,-16 80,0 40,16" fill="#14453c"/>
+      <path d="M40 16 v22" stroke="#b8862b" stroke-width="5"/>
+      <circle cx="40" cy="40" r="5" fill="#b8862b"/>
+    </g>
+    <g transform="translate(620 190) rotate(24)">
+      <polygon points="0,0 44,-18 88,0 44,18" fill="#0f3b34"/>
+      <path d="M44 18 v24" stroke="#b8862b" stroke-width="5"/>
+      <circle cx="44" cy="44" r="6" fill="#b8862b"/>
+    </g>
+  </g>
+
+  <!-- backdrop arch -->
+  <path d="M120 560 V430 a330 150 0 0 1 660 0 V560 Z" fill="#e8dcc0"/>
+
+  <!-- stage -->
+  <rect x="90" y="500" width="720" height="70" fill="#0f3b34"/>
+  <rect x="90" y="500" width="720" height="10" fill="#b8862b"/>
+
+  <!-- podium -->
+  <g>
+    <path d="M700 500 v-70 h70 v70 Z" fill="#8a6a3f"/>
+    <rect x="694" y="424" width="82" height="10" rx="4" fill="#a07c4c"/>
+    <path d="M735 424 v-30" stroke="#2c3a45" stroke-width="5"/>
+    <circle cx="735" cy="390" r="8" fill="#2c3a45"/>
+  </g>
+
+  <!-- graduates, back view -->
+  <g>
+    <g>
+      <path d="M276 500 L270 428 Q300 414 330 428 L324 500 Z" fill="#0f3b34"/>
+      <circle cx="300" cy="404" r="17" fill="#3a2f28"/>
+      <polygon points="300,372 330,388 300,404 270,388" fill="#0f3b34"/>
+      <path d="M300 404 v12" stroke="#b8862b" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M396 500 L390 418 Q420 404 450 418 L444 500 Z" fill="#14453c"/>
+      <circle cx="420" cy="394" r="17" fill="#3a2f28"/>
+      <polygon points="420,362 450,378 420,394 390,378" fill="#14453c"/>
+      <path d="M420 394 v12" stroke="#b8862b" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M516 500 L510 432 Q540 418 570 432 L564 500 Z" fill="#0f3b34"/>
+      <circle cx="540" cy="408" r="17" fill="#3a2f28"/>
+      <polygon points="540,376 570,392 540,408 510,392" fill="#0f3b34"/>
+      <path d="M540 408 v12" stroke="#b8862b" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M626 500 L620 444 Q650 430 680 444 L674 500 Z" fill="#14453c"/>
+      <circle cx="650" cy="420" r="17" fill="#3a2f28"/>
+      <polygon points="650,388 680,404 650,420 620,404" fill="#14453c"/>
+      <path d="M650 420 v12" stroke="#b8862b" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="570" width="900" height="50" fill="#e0d3b4"/>
+</svg>

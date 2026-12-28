@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact the Horizon University admissions office or book a campus visit.">
+  <meta name="author" content="Nouredin Negm, Mohamed Reda, Mohamed Esam">
+  <title>Contact | Horizon University</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="js/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="Horizon University crest" width="42" height="42">
+      <span class="brand-text">
+        <span class="brand-name">Horizon University</span>
+        <span class="brand-sub">Arish &middot; Egypt</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="campus-life.html">Campus life</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></g></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to us, or come and see the place.</h1>
+    <p class="lead">The admissions office answers email within one working day. Visits run every Sunday and Wednesday at 10:00 and take about an hour, including a studio.</p>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap contact-grid">
+    <div class="contact-main">
+      <h2>Start an application</h2>
+      <p>Fill this in and the admissions office will reply with the next steps. Fields marked with an asterisk are required.</p>
+
+      <form id="apply-form" class="apply-form" novalidate>
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="field">
+            <label for="fullname">Full name <span class="req">*</span></label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Salma Hassan" autocomplete="name" required minlength="3">
+            <p class="error" id="err-fullname"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <p class="error" id="err-email"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Choose a password <span class="req">*</span></label>
+            <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8">
+            <p class="hint">At least 8 characters. This is a demo form, nothing is sent anywhere.</p>
+            <p class="error" id="err-password"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What are you applying for?</legend>
+
+          <div class="field">
+            <label for="program">Program <span class="req">*</span></label>
+            <select id="program" name="program" required>
+              <option value="">Select a program</option>
+              <option value="cs">Computer Science</option>
+              <option value="ds">Data Science and Artificial Intelligence</option>
+              <option value="ce">Computer Engineering</option>
+              <option value="re">Renewable Energy Engineering</option>
+              <option value="me">Mechatronics</option>
+              <option value="af">Accounting and Finance</option>
+              <option value="mk">Marketing and Digital Business</option>
+              <option value="ml">Medical Laboratory Sciences</option>
+              <option value="nu">Nursing</option>
+            </select>
+            <p class="error" id="err-program"></p>
+          </div>
+
+          <div class="field">
+            <p class="label-text">Study level <span class="req">*</span></p>
+            <div class="options">
+              <label class="option" for="level-ug"><input type="radio" id="level-ug" name="level" value="undergraduate" required> Undergraduate</label>
+              <label class="option" for="level-pg"><input type="radio" id="level-pg" name="level" value="postgraduate"> Postgraduate</label>
+              <label class="option" for="level-vs"><input type="radio" id="level-vs" name="level" value="visiting"> Visiting student</label>
+            </div>
+            <p class="error" id="err-level"></p>
+          </div>
+
+          <div class="field">
+            <p class="label-text">Also interested in</p>
+            <div class="options">
+              <label class="option" for="int-clubs"><input type="checkbox" id="int-clubs" name="interests" value="clubs"> Student clubs</label>
+              <label class="option" for="int-housing"><input type="checkbox" id="int-housing" name="interests" value="housing"> Student housing</label>
+              <label class="option" for="int-scholarship"><input type="checkbox" id="int-scholarship" name="interests" value="scholarship"> Scholarships</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your message</legend>
+          <div class="field">
+            <label for="message">Questions or notes <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell us what you would like to know" required></textarea>
+            <p class="hint"><span id="char-count">0</span> of 500 characters</p>
+            <p class="error" id="err-message"></p>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary" type="submit">Send application</button>
+      </form>
+
+      <div class="form-success" id="form-success" hidden tabindex="-1">
+        <h3>Thank you, <span id="success-name">applicant</span>.</h3>
+        <p>Your application has been recorded in this browser only. In the real university this would reach the admissions office, and you would get a confirmation email within one working day.</p>
+        <button class="btn btn-ghost" type="button" id="reset-form">Send another application</button>
+      </div>
+    </div>
+
+    <aside class="contact-aside" aria-label="Contact details">
+      <h3>Admissions office</h3>
+      <address>
+        Horizon University<br>
+        Coastal Road, Arish<br>
+        North Sinai 45511, Egypt
+      </address>
+      <dl class="contact-list">
+        <dt>Email</dt>
+        <dd><a href="mailto:admissions@horizon.edu.eg">admissions@horizon.edu.eg</a></dd>
+        <dt>Phone</dt>
+        <dd><a href="tel:+20643551200">+20 64 355 1200</a></dd>
+        <dt>Opening hours</dt>
+        <dd>Sunday to Thursday, 09:00 to 15:00</dd>
+        <dt>Campus visits</dt>
+        <dd>Sundays and Wednesdays, 10:00</dd>
+      </dl>
+      <p class="aside-note">This is a course project, so the address and phone number above are fictional.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <h4>Horizon University</h4>
+      <p>A fictional university on the North Sinai coast, built as a Web Technology course project with HTML, CSS and JavaScript.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About the university</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="campus-life.html">Campus life</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="contact.html#visit">Book a campus visit</a></li>
+        <li><a href="admissions.html#dates">Key dates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Arish" target="_blank" rel="noopener">About Arish</a></li>
+        <li><a href="https://www.openstreetmap.org/#map=12/31.13/33.80" target="_blank" rel="noopener">Arish on the map</a></li>
+        <li><a href="https://www.w3.org/" target="_blank" rel="noopener">W3C web standards</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/" target="_blank" rel="noopener">MDN web docs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year">2026</span> Horizon University. All rights reserved.</p>
+    <p class="credit-line">Designed and built by <strong>Nouredin Negm</strong>, <strong>Mohamed Reda</strong> and <strong>Mohamed Esam</strong>.</p>
+    <p>Course project: names, figures and dates are fictional.</p>
+  </div>
+</footer>
+<script src="js/contact.js"></script>
+</body>
+</html>

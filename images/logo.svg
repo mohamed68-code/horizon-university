@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Horizon University crest">
+  <defs>
+    <linearGradient id="crest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#155045"/>
+      <stop offset="1" stop-color="#0b2b26"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2 L58 11 V34 C58 48 46 58 32 62 C18 58 6 48 6 34 V11 Z" fill="url(#crest)"/>
+  <path d="M32 7 L53 14 V34 C53 45.5 43.5 53.5 32 57 C20.5 53.5 11 45.5 11 34 V14 Z" fill="none" stroke="#c99a3f" stroke-width="1.6"/>
+  <circle cx="32" cy="27" r="7.5" fill="#e0b45c"/>
+  <path d="M32 17.5 V20 M32 34 V36.5 M22.5 27 H25 M39 27 H41.5" stroke="#e0b45c" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M18 44 H46" stroke="#c99a3f" stroke-width="2"/>
+  <path d="M24 44 V36 a8 8 0 0 1 16 0 V44" fill="none" stroke="#e8ddc2" stroke-width="2.4"/>
+</svg>

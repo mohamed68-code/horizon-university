@@ -1,0 +1,53 @@
+/* =========================================================
+   programs.css - styles used only on programs.html
+   ========================================================= */
+
+#programs-table tbody tr:nth-child(even) {
+  background-color: var(--surface-2);
+}
+
+#programs-table tbody tr:hover {
+  background-color: var(--accent-soft);
+  transition: background-color 0.15s ease;
+}
+
+#programs-table tbody th {
+  font-weight: 700;
+  color: var(--brand-text);
+  background-color: transparent;
+  width: 190px;
+}
+
+.programs-table td {
+  color: var(--ink);
+}
+
+.programs-table .table-note td {
+  background-color: var(--surface-2);
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.table-caption-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  table {
+    font-size: 0.88rem;
+  }
+
+  thead th,
+  tbody td,
+  tbody th,
+  tfoot td {
+    padding: 10px 12px;
+  }
+
+  #programs-table tbody th {
+    width: auto;
+  }
+}
